@@ -67,10 +67,19 @@ def test_live_comparison(tr: TrendReq) -> None:
 @live
 @pytest.mark.live
 @skip_on_throttle
-def test_live_trending_and_suggestions(tr: TrendReq) -> None:
+def test_live_trending(tr: TrendReq) -> None:
     assert len(tr.trending_now("US", 24)) >= 50
+
+
+@live
+@pytest.mark.live
+@skip_on_throttle
+def test_live_suggestions(tr: TrendReq) -> None:
     s = tr.suggestions("coffee")
-    assert s and all(x.get("mid") and x.get("title") for x in s)
+    if not s:
+        # Seen on GitHub's runners (2026-12-02): an empty list there, five topics from a home IP at the same time.
+        pytest.skip("Google returned no suggestions to this IP")
+    assert all(x.get("mid") and x.get("title") for x in s)
 
 
 @live_apify
