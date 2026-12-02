@@ -312,7 +312,7 @@ class TrendReq:
         titles = self.trending_now(pn, 24)["title"].tolist()
         return pd.DataFrame(titles)
 
-    def today_searches(self, pn: str = "US") -> pd.Series:
+    def today_searches(self, pn: str = "US") -> pd.Series[Any]:
         """pytrends-compatible: today's trending searches as a Series of titles (Trending Now, past 24 hours)."""
         return pd.Series(self.trending_now(pn, 24)["title"].tolist(), name="query", dtype=object)
 
