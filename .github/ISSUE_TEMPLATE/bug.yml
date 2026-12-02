@@ -1,0 +1,29 @@
+name: Bug report
+description: Something returns wrong data or an error
+labels: [bug]
+body:
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: The smallest snippet that shows the problem (build_payload arguments included).
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened
+      description: The error (full traceback) or the wrong output, and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "Output of: python -c \"import trendsfetch, pandas, sys; print(trendsfetch.__version__, pandas.__version__, sys.version)\""
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Backend
+      options: ["google (default)", "apify"]

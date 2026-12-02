@@ -1,0 +1,36 @@
+name: Live canary
+
+# Once a week, ask trends.google.com for real data (one query per data type). A failure here means
+# Google changed something; the issue it opens is the signal to fix the parser.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync
+      - name: Live tests (Google; hosted too when the APIFY_TOKEN secret exists)
+        env:
+          TRENDSFETCH_LIVE: "1"
+          TRENDSFETCH_LIVE_APIFY: ${{ secrets.APIFY_TOKEN != '' && '1' || '0' }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: uv run pytest tests/test_live.py -v
+      - name: Open an issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Live canary failed ($(date -u +%F))" \
+            --body "The weekly live canary failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Google may have changed an endpoint." \
+            --label canary || true
