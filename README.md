@@ -1,8 +1,9 @@
 # trendsfetch: Google Trends for Python, a maintained drop-in pytrends replacement
 
-[![CI](https://github.com/jasp-nerd/trendsfetch/actions/workflows/ci.yml/badge.svg)](https://github.com/jasp-nerd/trendsfetch/actions/workflows/ci.yml)
-[![Live canary](https://github.com/jasp-nerd/trendsfetch/actions/workflows/canary.yml/badge.svg)](https://github.com/jasp-nerd/trendsfetch/actions/workflows/canary.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/trendsfetch.svg)](https://pypi.org/project/trendsfetch/)
+[![Python versions](https://img.shields.io/pypi/pyversions/trendsfetch.svg)](https://pypi.org/project/trendsfetch/)
+[![CI](https://github.com/laptimehq/trendsfetch/actions/workflows/ci.yml/badge.svg)](https://github.com/laptimehq/trendsfetch/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/laptimehq/trendsfetch/blob/main/LICENSE)
 
 Get Google Trends data into pandas: interest over time, interest by region, related queries, Trending Now and topic suggestions. Same API as **pytrends**, fixed for how trends.google.com works today, typed, tested, with a weekly live check against Google.
 
@@ -125,7 +126,7 @@ tr.interest_over_time()  # same DataFrame as above
 - For hundreds of keywords, use the hosted version directly: it takes a list of terms, several countries, a Google Sheet, schedules and only-new Trending Now monitoring.
 - From an AI assistant: add `https://mcp.apify.com?tools=laptime/google-trends-scraper` as a remote MCP server.
 
-The hosted version and trendsfetch have the same author. Links to it are referral links: if you sign up through one, the author gets a commission from Apify, at no cost to you.
+The hosted version and trendsfetch have the same author ([Laptime](https://apify.com/laptime?utm_source=github&utm_medium=trendsfetch) on Apify).
 
 ## Limits
 
@@ -180,4 +181,4 @@ uv run python scripts/record_fixtures.py                   # re-record after Goo
 
 MIT. Not affiliated with Google or with the pytrends authors.
 
-[hosted]: https://apify.com/laptime/google-trends-scraper?utm_source=github&utm_medium=trendsfetch{{AFFILIATE}}
+[hosted]: https://apify.com/laptime/google-trends-scraper?utm_source=github&utm_medium=trendsfetch

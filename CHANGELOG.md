@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-02)
 
 - First release: pytrends-compatible `TrendReq` (`build_payload`, `interest_over_time`, `interest_by_region`, `related_queries`, `related_topics`, `trending_searches`, `today_searches`, `realtime_trending_searches`, `suggestions`, `categories`) returning pandas DataFrames shaped like pytrends'.
 - Current trends.google.com flow: the NID cookie handshake on the first explore call, the Trending Now page (`trending_now`).

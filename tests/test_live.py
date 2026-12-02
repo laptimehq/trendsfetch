@@ -8,17 +8,33 @@ The weekly GitHub Actions canary runs these, so a Google change shows up as a fa
 
 from __future__ import annotations
 
+import functools
 import os
+from typing import Any, Callable
 
 import pytest
 
 from trendsfetch import TrendReq
+from trendsfetch.exceptions import TooManyRequestsError
 
 live = pytest.mark.skipif(os.environ.get("TRENDSFETCH_LIVE") != "1", reason="set TRENDSFETCH_LIVE=1 to call trends.google.com")
 live_apify = pytest.mark.skipif(
     os.environ.get("TRENDSFETCH_LIVE_APIFY") != "1" or not os.environ.get("APIFY_TOKEN"),
     reason="set TRENDSFETCH_LIVE_APIFY=1 and APIFY_TOKEN for the hosted backend",
 )
+
+
+def skip_on_throttle(fn: Callable[..., None]) -> Callable[..., None]:
+    """A 429 means Google throttled this IP (shared CI runners often are), not that an endpoint changed."""
+
+    @functools.wraps(fn)
+    def wrapper(*args: Any, **kwargs: Any) -> None:
+        try:
+            fn(*args, **kwargs)
+        except TooManyRequestsError as exc:  # depends on the network
+            pytest.skip(f"Google throttled this IP: {exc}")
+
+    return wrapper
 
 
 @pytest.fixture(scope="module")
@@ -28,6 +44,7 @@ def tr() -> TrendReq:
 
 @live
 @pytest.mark.live
+@skip_on_throttle
 def test_live_keyword(tr: TrendReq) -> None:
     tr.build_payload(["coffee"], timeframe="today 12-m", geo="US")
     df = tr.interest_over_time()
@@ -40,6 +57,7 @@ def test_live_keyword(tr: TrendReq) -> None:
 
 @live
 @pytest.mark.live
+@skip_on_throttle
 def test_live_comparison(tr: TrendReq) -> None:
     tr.build_payload(["coffee", "tea"], timeframe="today 3-m")
     df = tr.interest_over_time()
@@ -48,6 +66,7 @@ def test_live_comparison(tr: TrendReq) -> None:
 
 @live
 @pytest.mark.live
+@skip_on_throttle
 def test_live_trending_and_suggestions(tr: TrendReq) -> None:
     assert len(tr.trending_now("US", 24)) >= 50
     s = tr.suggestions("coffee")
