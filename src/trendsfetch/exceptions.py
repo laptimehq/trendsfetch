@@ -41,8 +41,9 @@ class ApifyError(ResponseError):
 
 THROTTLED_MESSAGE = (
     "Google Trends answered 429 Too Many Requests: Google throttled this IP address. "
-    "It does that after a burst of requests from one IP and usually lifts it after about a minute. "
-    "Wait a minute and try again, pass retries=2 to TrendReq to wait automatically, "
+    "It does that after a burst of requests from one IP; a short burst clears in about a minute, "
+    "heavy use can keep the IP blocked for half an hour or more. "
+    "Wait and try again, pass retries=2 to TrendReq to wait automatically, "
     "or run the same calls hosted with TrendReq(backend='apify'), which spreads requests over many IPs "
     f"and retries for you: {HOSTED_URL}&utm_content=429"
 )

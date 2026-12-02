@@ -33,17 +33,32 @@ def trim_trending(url: str, text: str) -> str:
     return text
 
 
-def scenario(tr: TrendReq) -> None:
+def coffee_us(tr: TrendReq) -> None:
     tr.build_payload(["coffee"], timeframe="today 12-m", geo="US")
     tr.interest_over_time()
     tr.interest_by_region()
     tr.interest_by_region(resolution="DMA", inc_geo_code=True)
     tr.related_queries()
     tr.related_topics()
+
+
+def google_scenario(tr: TrendReq) -> None:
+    coffee_us(tr)
+    tr.interest_by_region(resolution="CITY")
+    tr.build_payload(["coffee", "tea", "matcha"], timeframe="today 5-y")
+    tr.interest_over_time()
+    tr.interest_by_region(inc_geo_code=True)
+    tr.suggestions("coffee")
+    tr.trending_now("US", 24)
+
+
+def hosted_scenario(tr: TrendReq) -> None:
+    coffee_us(tr)
     tr.build_payload(["coffee", "tea"], timeframe="today 3-m")
     tr.interest_over_time()
     tr.interest_by_region(inc_geo_code=True)
     tr.related_queries()
+    tr.trending_now("US", 4, max_rows=25)
 
 
 def main() -> None:
@@ -57,9 +72,7 @@ def main() -> None:
         tr = TrendReq(tz=0, retries=3)
         rec = Recorder(trim_trending)
         mount(tr.google.session, rec)
-        scenario(tr)
-        tr.suggestions("coffee")
-        tr.trending_now("US", 4)
+        google_scenario(tr)
         rec.save(FIXTURES / "google.json")
         print("google:", len(rec.entries), "answers")
 
@@ -68,8 +81,7 @@ def main() -> None:
         rec_a = Recorder()
         assert ta.apify is not None
         mount(ta.apify.session, rec_a)
-        scenario(ta)
-        ta.trending_now("US", 4, max_rows=25)
+        hosted_scenario(ta)
         rec_a.save(FIXTURES / "apify.json")
         print("apify:", len(rec_a.entries), "runs")
 

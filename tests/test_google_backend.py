@@ -1,4 +1,4 @@
-"""The default backend against recorded trends.google.com answers (December 2026)."""
+"""The default backend against real trends.google.com answers (captured 2026-11-18; re-record with scripts/record_fixtures.py)."""
 
 from __future__ import annotations
 
@@ -53,17 +53,14 @@ def test_related_queries_and_topics(google: TrendReq) -> None:
 
 
 def test_comparison(google: TrendReq) -> None:
-    _replay_first_payload(google)
-    google.build_payload(["coffee", "tea"], timeframe="today 3-m")
+    google.build_payload(["coffee", "tea", "matcha"], timeframe="today 5-y")
     df = google.interest_over_time()
-    assert list(df.columns) == ["coffee", "tea", "isPartial"]
-    assert df[["coffee", "tea"]].to_numpy().max() == 100
+    assert list(df.columns) == ["coffee", "tea", "matcha", "isPartial"]
+    assert len(df) > 250 and df[["coffee", "tea", "matcha"]].to_numpy().max() == 100
     countries = google.interest_by_region(inc_geo_code=True)
-    assert list(countries.columns) == ["geoCode", "coffee", "tea"]
-    assert "United Kingdom" in countries.index
-    rq = google.related_queries()
-    assert list(rq) == ["coffee", "tea"]
-    assert rq["tea"]["top"] is not None
+    assert list(countries.columns) == ["geoCode", "coffee", "tea", "matcha"]
+    # Like pytrends: every country Google lists, those without data as 0.
+    assert "United Kingdom" in countries.index and len(countries) > 200
 
 
 def test_suggestions(google: TrendReq) -> None:
@@ -72,14 +69,11 @@ def test_suggestions(google: TrendReq) -> None:
 
 
 def test_trending_now(google: TrendReq) -> None:
-    df = google.trending_now("US", 4)
+    df = google.trending_now("US", 24)
     assert list(df.columns) == TRENDING_COLUMNS
-    assert len(df) >= 10
+    assert len(df) >= 100
     assert df["title"].map(lambda t: isinstance(t, str) and t != "").all()
     assert ptypes.is_datetime64_any_dtype(df["started"])
-    top3 = google.trending_now("united_states", 4, max_rows=3)
+    top3 = google.trending_now("united_states", 24, max_rows=3)
+    assert google.trending_searches(pn="united_states").shape == (len(df), 1)
     assert len(top3) == 3
-
-
-def _replay_first_payload(tr: TrendReq) -> None:
-    """The recording made the coffee/US calls first; their answers don't need replaying for later tests."""

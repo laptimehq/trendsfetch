@@ -17,7 +17,7 @@ from trendsfetch import TrendReq
 
 pytrends = TrendReq(hl="en-US", tz=360)
 pytrends.build_payload(["coffee", "matcha"], timeframe="today 12-m", geo="US")
-df = pytrends.interest_over_time()          # index: date; columns: coffee, matcha, isPartial
+df = pytrends.interest_over_time()  # index: date; columns: coffee, matcha, isPartial
 ```
 
 **Contents:** [Migrating from pytrends](#migrating-from-pytrends) · [What you get](#what-you-get) · [Command line](#command-line) · [pytrends vs trendsfetch vs hosted](#pytrends-vs-trendsfetch-vs-hosted) · [When Google throttles you](#when-google-throttles-you-http-429) · [Limits](#limits) · [Is the data real?](#is-the-data-real-the-decoy-question) · [FAQ](#faq) · [Development](#development)
@@ -37,11 +37,11 @@ Everything else stays the same:
 pytrends = TrendReq(hl="en-US", tz=360, retries=2)
 pytrends.build_payload(["python", "javascript"], cat=0, timeframe="today 5-y", geo="", gprop="")
 
-pytrends.interest_over_time()                       # DataFrame, same columns and dtypes as pytrends
+pytrends.interest_over_time()  # DataFrame, same columns and dtypes as pytrends
 pytrends.interest_by_region(resolution="COUNTRY", inc_geo_code=True)
-pytrends.related_queries()                          # {"python": {"top": df, "rising": df}, ...}
+pytrends.related_queries()  # {"python": {"top": df, "rising": df}, ...}
 pytrends.related_topics()
-pytrends.trending_searches(pn="united_states")      # one-column DataFrame, like pytrends
+pytrends.trending_searches(pn="united_states")  # one-column DataFrame, like pytrends
 pytrends.suggestions("python")
 ```
 
@@ -68,13 +68,13 @@ from trendsfetch import TrendReq
 tr = TrendReq(tz=0)
 tr.build_payload(["coffee"], timeframe="today 12-m", geo="US")
 
-tr.interest_over_time()                 # 53 weekly rows, 0-100
-tr.interest_by_region()                 # US states (Google's default map for a country)
-tr.interest_by_region(resolution="DMA") # US metro areas
+tr.interest_over_time()  # 53 weekly rows, 0-100
+tr.interest_by_region()  # US states (Google's default map for a country)
+tr.interest_by_region(resolution="DMA")  # US metro areas
 tr.related_queries()["coffee"]["rising"]
 
-tr.trending_now("US", hours=24)         # title, search_volume, increase_percentage, started, ended,
-                                        # active, trend_breakdown, categories, geo
+tr.trending_now("US", hours=24)  # title, search_volume, increase_percentage, started, ended,
+# active, trend_breakdown, categories, geo
 ```
 
 Time ranges: `"now 1-H"`, `"now 4-H"`, `"now 1-d"`, `"now 7-d"`, `"today 1-m"`, `"today 3-m"`, `"today 12-m"`, `"today 5-y"`, `"all"`, a date range `"2024-01-01 2024-06-30"` or an hourly range `"2026-11-01T00 2026-11-07T23"` (at most 7 days). `gprop`: `""` (web), `"images"`, `"news"`, `"youtube"`, `"froogle"` (Shopping).
@@ -111,11 +111,12 @@ Google throttles an IP address that sends many Trends requests in a short time. 
 
 ```python
 import os
-os.environ["APIFY_TOKEN"] = "..."            # free Apify account: Settings > API & Integrations
+
+os.environ["APIFY_TOKEN"] = "..."  # free Apify account: Settings > API & Integrations
 
 tr = TrendReq(backend="apify")
 tr.build_payload(["coffee", "matcha"], timeframe="today 12-m", geo="US")
-tr.interest_over_time()                       # same DataFrame as above
+tr.interest_over_time()  # same DataFrame as above
 ```
 
 - It runs [laptime/google-trends-scraper][hosted] on Apify, which spreads requests over many IPs and retries Google's 429s. In a load test (2026-11-22) it delivered 1,127 of 1,127 keyword results.
@@ -130,7 +131,7 @@ The hosted version and trendsfetch have the same author. Links to it are referra
 
 trendsfetch is for one person or one script on one machine. It deliberately has no proxy rotation, no bulk mode and no scheduler.
 
-- **Request budget.** From one home IP (2026-12-02), 150 requests at one per second all succeeded. A faster burst right after was throttled, and the IP then stayed throttled for more than 10 minutes. Plan for about a hundred keywords per session, or use `backend="apify"`.
+- **Request budget.** From one home IP (2026-12-02), 150 requests at one per second all succeeded. A faster burst right after was throttled, and Google then kept answering 429 on that IP for __THROTTLE__ (the Trending Now page kept working). Plan for about a hundred keywords per session, spread over time, or use `backend="apify"`.
 - **Values are relative and sampled.** Every series is scaled 0-100 within its request. Google computes Trends from a sample, so requests from different networks can differ by a few points (we measured at most 5 points, correlation 0.98-0.997). From one network, repeated requests returned identical values.
 - **Related topics are usually empty.** Google labels clients that are not a signed-in browser `USER_TYPE_SCRAPER` and sends them an empty related-topics list. This holds for every Google Trends tool, the hosted version included. Related queries and `suggestions()` still work.
 - **Related queries vary.** The top and especially the rising lists change between networks and clients far more than the numbers do (see below).
@@ -153,7 +154,7 @@ Some posts and scraper listings say Google serves fake "decoy" data to scrapers.
 
 ## FAQ
 
-**Why do I get HTTP 429?** Google throttles busy IPs. Wait a few minutes, pass `retries=2`, slow down with `min_interval=2`, or use `backend="apify"`. Shared IPs (cloud notebooks, CI runners, VPNs) share Google's limit with everyone else on them.
+**Why do I get HTTP 429?** Google throttles busy IPs. Wait (minutes after a short burst, longer after heavy use), pass `retries=2`, slow down with `min_interval=2`, or use `backend="apify"`. Shared IPs (cloud notebooks, CI runners, VPNs) share Google's limit with everyone else on them.
 
 **Does it give absolute search volumes?** No. Google Trends publishes relative interest (0-100). Trending Now rows carry Google's rounded volume ("200K+").
 
