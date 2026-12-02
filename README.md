@@ -95,8 +95,8 @@ Checked on 2026-12-02.
 | | pytrends 4.9.2 | **trendsfetch** | [Hosted version][hosted] (`backend="apify"`) |
 |---|---|---|---|
 | Maintained | archived | yes, weekly live canary | yes |
-| Interest over time, by region, related queries | yes, when Google lets it through | yes | yes |
-| Trending searches | endpoints retired by Google | yes (Trending Now page) | yes |
+| Interest over time, by region, related queries | yes (worked in our check) | yes | yes |
+| Trending searches | HTTP 404 (endpoints retired by Google) | yes (Trending Now page) | yes |
 | Type hints, tests on recorded Google answers | no | yes | – |
 | Runs on | your IP | your IP | many IPs, on Apify's servers |
 | HTTP 429 from Google | raised | paced to avoid it; clear error, optional wait-and-retry | retried on other IPs for you |
