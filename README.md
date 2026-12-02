@@ -131,7 +131,7 @@ The hosted version and trendsfetch have the same author. Links to it are referra
 
 trendsfetch is for one person or one script on one machine. It deliberately has no proxy rotation, no bulk mode and no scheduler.
 
-- **Request budget.** From one home IP (2026-12-02), 150 requests at one per second all succeeded. A faster burst right after was throttled, and Google then kept answering 429 on that IP for __THROTTLE__ (the Trending Now page kept working). Plan for about a hundred keywords per session, spread over time, or use `backend="apify"`.
+- **Request budget.** From one home IP (2026-12-02), 150 requests at one per second all succeeded. A faster burst right after was throttled, and Google then kept answering 429 on that IP for over an hour (the Trending Now page kept working). Plan for about a hundred keywords per session, spread over time, or use `backend="apify"`.
 - **Values are relative and sampled.** Every series is scaled 0-100 within its request. Google computes Trends from a sample, so requests from different networks can differ by a few points (we measured at most 5 points, correlation 0.98-0.997). From one network, repeated requests returned identical values.
 - **Related topics are usually empty.** Google labels clients that are not a signed-in browser `USER_TYPE_SCRAPER` and sends them an empty related-topics list. This holds for every Google Trends tool, the hosted version included. Related queries and `suggestions()` still work.
 - **Related queries vary.** The top and especially the rising lists change between networks and clients far more than the numbers do (see below).
