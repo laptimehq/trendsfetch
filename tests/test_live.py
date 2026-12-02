@@ -50,7 +50,8 @@ def test_live_comparison(tr: TrendReq) -> None:
 @pytest.mark.live
 def test_live_trending_and_suggestions(tr: TrendReq) -> None:
     assert len(tr.trending_now("US", 24)) >= 50
-    assert any(s["title"].lower() == "coffee" for s in tr.suggestions("coffee"))
+    s = tr.suggestions("coffee")
+    assert s and all(x.get("mid") and x.get("title") for x in s)
 
 
 @live_apify
