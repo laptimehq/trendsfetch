@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "trendsfetch"
-version = "0.1.1"
+version = "1.3.0"
 description = "Google Trends for Python: a maintained, drop-in pytrends replacement (interest over time, by region, related queries, Trending Now)."
 readme = "README.md"
 license = "MIT"
@@ -13,7 +13,7 @@ requires-python = ">=3.9"
 authors = [{ name = "Laptime" }]
 keywords = ["pytrends", "google-trends", "google-trends-api", "trends", "seo", "keyword-research", "pandas"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
