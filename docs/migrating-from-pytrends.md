@@ -52,4 +52,4 @@ Checked on 2026-12-02.
 | Many keywords, many regions, schedules | your own loop and sleeps | one researcher's pace (see [Limits](limits.md)) | built for it |
 | Cost | free | free | $1.50 per 1,000 keyword results |
 
-[hosted]: https://apify.com/laptime/google-trends-scraper?utm_source=github&utm_medium=trendsfetch
+[hosted]: https://apify.com/laptime/google-trends-scraper?utm_source=github&utm_medium=trendsfetch&fpr=0ojymf

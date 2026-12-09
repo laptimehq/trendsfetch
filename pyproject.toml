@@ -37,7 +37,7 @@ trendsfetch = "trendsfetch.cli:main"
 Homepage = "https://github.com/laptimehq/trendsfetch"
 Issues = "https://github.com/laptimehq/trendsfetch/issues"
 Changelog = "https://github.com/laptimehq/trendsfetch/blob/main/CHANGELOG.md"
-"Hosted version" = "https://apify.com/laptime/google-trends-scraper?utm_source=pypi&utm_medium=trendsfetch"
+"Hosted version" = "https://apify.com/laptime/google-trends-scraper?utm_source=pypi&utm_medium=trendsfetch&fpr=0ojymf"
 
 [dependency-groups]
 dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.6", "pandas-stubs", "types-requests"]

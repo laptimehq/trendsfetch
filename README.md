@@ -120,6 +120,6 @@ A star helps other people find it.
 
 ---
 
-<sub>Made by <a href="https://apify.com/laptime?utm_source=github&utm_medium=trendsfetch">Laptime</a>. Independent open-source library, not affiliated with Google or with the pytrends authors. It reads the same public endpoints trends.google.com uses. MIT licensed.</sub>
+<sub>Made by <a href="https://apify.com/laptime?utm_source=github&utm_medium=trendsfetch&fpr=0ojymf">Laptime</a>. Independent open-source library, not affiliated with Google or with the pytrends authors. It reads the same public endpoints trends.google.com uses. MIT licensed.</sub>
 
-[hosted]: https://apify.com/laptime/google-trends-scraper?utm_source=github&utm_medium=trendsfetch
+[hosted]: https://apify.com/laptime/google-trends-scraper?utm_source=github&utm_medium=trendsfetch&fpr=0ojymf

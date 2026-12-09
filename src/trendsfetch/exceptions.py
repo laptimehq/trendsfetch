@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-HOSTED_URL = "https://apify.com/laptime/google-trends-scraper?utm_source=github&utm_medium=trendsfetch"
+HOSTED_URL = "https://apify.com/laptime/google-trends-scraper?utm_source=github&utm_medium=trendsfetch&fpr=0ojymf"
 
 
 class TrendsFetchError(Exception):
